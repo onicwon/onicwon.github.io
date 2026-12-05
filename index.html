@@ -1,15 +1,447 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacker ONICWON</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONICWON | Smart City, Security & Humanity with AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            bgDark: '#070B14',
+            cardDark: '#0F172A',
+            accentCyan: '#06B6D4',
+            accentIndigo: '#6366F1',
+            accentAmber: '#F59E0B'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glow-hover:hover {
+      box-shadow: 0 0 28px rgba(6, 182, 212, 0.22);
+      border-color: rgba(6, 182, 212, 0.5);
+    }
+    #networkCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
 </head>
-<body>
-    <p>In "Hackers and Painters", the term "Hacker" extends beyond the traditional notion of computer hackers.</p>
-    <p></p>
-    <p>Hacker ONICWON</p>
-    <p>Hacking Group: ONIC2009</p>
-    <p>Cyber Secruity: Malware, Programming, Security, Networking...</p>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 font-mono text-lg font-bold tracking-wider text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        ONICWON<span class="text-cyan-400">.LAB</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300 font-medium">
+        <a href="#about" class="hover:text-cyan-400 transition">Identity</a>
+        <a href="#domains" class="hover:text-cyan-400 transition">Core Domains</a>
+        <a href="#perspective" class="hover:text-cyan-400 transition">History × AI</a>
+        <a href="#projects" class="hover:text-cyan-400 transition">Archive & Log</a>
+      </nav>
+      <a href="https://github.com/onicwon" target="_blank" rel="noopener noreferrer"
+         class="text-xs font-mono px-3.5 py-1.5 rounded-full border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/10 transition">
+        @onicwon
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <canvas id="networkCanvas"></canvas>
+    <div class="relative z-10 max-w-6xl mx-auto px-5 py-20">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-cyan-300 mb-6">
+        <span>HIGH SCHOOL RESEARCHER &amp; BUILDER</span>
+        <span class="text-slate-600">|</span>
+        <span>EST. 2026</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white mb-6">
+        인류사의 맥락 위에서<br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-300">
+          안전한 스마트 시티와 AI
+        </span>를 탐구합니다.
+      </h1>
+
+      <p class="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed mb-10">
+        안녕하세요, 고등학생 탐구자 <strong class="text-white font-semibold">ONICWON</strong>입니다.
+        초연결 도시 인프라의 구조적 신뢰성, 지능형 위협에 맞서는 스마트 보안,
+        그리고 문명의 진화 과정을 통해 바라본 인간과 인공지능의 공존을 기록하고 실험합니다.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#domains"
+           class="px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/20">
+          3대 탐구 영역 보기
+        </a>
+        <a href="#projects"
+           class="px-6 py-3 rounded-lg glass-panel hover:border-slate-500 text-slate-200 font-medium text-sm transition">
+          활동 및 프로젝트 로그
+        </a>
+      </div>
+
+      <!-- Quick Keywords -->
+      <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs font-mono text-cyan-400 mb-1">01 / INFRA</div>
+          <div class="text-sm font-semibold text-white">Smart City</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs font-mono text-indigo-400 mb-1">02 / DEFENSE</div>
+          <div class="text-sm font-semibold text-white">Smart Security</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs font-mono text-amber-400 mb-1">03 / CONTEXT</div>
+          <div class="text-sm font-semibold text-white">Human History</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs font-mono text-emerald-400 mb-1">04 / AGENT</div>
+          <div class="text-sm font-semibold text-white">AI Collaboration</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Identity -->
+  <section id="about" class="py-24 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-5">
+          <div class="glass-panel rounded-2xl p-6 border-slate-800 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+              <span class="font-mono text-xs text-slate-400">PROFILE.JSON</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">ACTIVE</span>
+            </div>
+            <pre class="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed overflow-x-auto"><code>{
+  "id": "ONICWON",
+  "role": "High School Student",
+  "interests": [
+    "Smart City Architecture",
+    "Zero-Trust & AI Security",
+    "Human History & Civilization",
+    "Multi-Agent AI Systems"
+  ],
+  "motto": "Connect past wisdom with future systems."
+}</code></pre>
+          </div>
+        </div>
+        <div class="md:col-span-7">
+          <h2 class="text-xs font-mono tracking-widest text-cyan-400 uppercase mb-2">Student Perspective</h2>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mb-5">
+            기술의 속도를 이해하기 위해 인류의 시간을 함께 읽습니다
+          </h3>
+          <p class="text-slate-300 leading-relaxed mb-4">
+            교실 밖의 세상은 센서와 데이터로 연결된 <strong class="text-white">스마트 시티</strong>로 빠르게 재편되고 있습니다. 하지만 연결이 넓어질수록 보안의 작은 균열은 도시 전체의 위기로 이어질 수 있습니다.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            저는 고등학생의 시선에서 기술을 단순한 코드나 기능으로만 보지 않고, 인류가 도구를 발명하고 제도를 만들어 온 <strong class="text-white">역사적 흐름</strong> 속에서 AI 시대의 안전과 윤리를 고민하며 작은 프로토타입으로 구현해 나가고 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Domains -->
+  <section id="domains" class="py-24 bg-slate-950/60 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="mb-14">
+        <h2 class="text-xs font-mono tracking-widest text-cyan-400 uppercase mb-2">Core Research Domains</h2>
+        <h3 class="text-2xl sm:text-3xl font-bold text-white">세 가지 핵심 관심 분야</h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1: Smart City -->
+        <article class="glass-panel glow-hover rounded-2xl p-7 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono font-bold mb-6">
+              01
+            </div>
+            <h4 class="text-xl font-bold text-white mb-3">스마트 시티 (Smart City)</h4>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              교통, 에너지, 환경, 생활 안전 데이터가 유기적으로 순환하는 미래 도시 구조를 탐구합니다. 시민의 일상을 편리하게 만드는 IoT 인프라와 도시 데이터 시각화에 관심이 많습니다.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-xs font-mono text-cyan-300">
+            <span class="px-2.5 py-1 rounded bg-slate-900">#도시데이터</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#IoT인프라</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#지속가능성</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Smart Security -->
+        <article class="glass-panel glow-hover rounded-2xl p-7 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono font-bold mb-6">
+              02
+            </div>
+            <h4 class="text-xl font-bold text-white mb-3">스마트 보안 (Smart Security)</h4>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              AI 기반 변종 악성코드의 등장과 초연결망 위협에 대응하기 위해 제로 트러스트(Zero Trust) 보안 원칙과 청소년 눈높이의 정보보안 캠페인, 웹·앱 취약점 방어 기법을 학습합니다.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-xs font-mono text-indigo-300">
+            <span class="px-2.5 py-1 rounded bg-slate-900">#제로트러스트</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#AI위협대응</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#보안캠페인</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Human History & AI -->
+        <article class="glass-panel glow-hover rounded-2xl p-7 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold mb-6">
+              03
+            </div>
+            <h4 class="text-xl font-bold text-white mb-3">인류사와 AI (History × AI)</h4>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              문자, 인쇄술, 산업혁명을 거쳐 인공지능에 이르기까지 기술 혁명이 인류 문명과 사회 구조를 어떻게 바꾸었는지 비교 분석하며, AI와 협력하는 주체적인 학습법을 실험합니다.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-xs font-mono text-amber-300">
+            <span class="px-2.5 py-1 rounded bg-slate-900">#문명과기술</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#인간중심AI</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900">#에이전트활용</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Perspective Bridge: History x AI -->
+  <section id="perspective" class="py-24 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="mb-10">
+        <h2 class="text-xs font-mono tracking-widest text-amber-400 uppercase mb-2">Interactive Insight</h2>
+        <h3 class="text-2xl sm:text-3xl font-bold text-white">인류사의 전환점으로 본 스마트 시티와 AI</h3>
+        <p class="text-slate-400 text-sm mt-2">각 시대의 키워드를 선택해 과거의 혁신이 오늘날의 보안·AI 탐구와 어떻게 연결되는지 확인해 보세요.</p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-6 sm:p-8">
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-800 pb-5" role="tablist">
+          <button onclick="selectEra(0)" id="tab-0"
+                  class="era-tab px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 transition">
+            1. 고대 도시와 성벽
+          </button>
+          <button onclick="selectEra(1)" id="tab-1"
+                  class="era-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white transition">
+            2. 인쇄술과 정보 확산
+          </button>
+          <button onclick="selectEra(2)" id="tab-2"
+                  class="era-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white transition">
+            3. AI 시대와 초연결 도시
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="era-content" class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <span id="era-badge" class="text-xs font-mono text-cyan-400">ERA 01 // ANCIENT CIVILIZATION</span>
+            <h4 id="era-title" class="text-xl sm:text-2xl font-bold text-white mt-2 mb-4">
+              성벽과 봉수대에서 배우는 현대 스마트 보안의 원리
+            </h4>
+            <p id="era-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              인류가 최초의 도시를 건설했을 때 가장 먼저 세운 것은 성벽과 감시 망루였습니다. 오늘날 스마트 시티에서는 물리적 성벽 대신 네트워크 경계 방어와 실시간 이상 징후 탐지(IDS)가 도시의 안전을 지탱합니다.
+            </p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+            <div class="text-xs font-mono text-slate-400 mb-2">ONICWON'S RESEARCH NOTE</div>
+            <p id="era-note" class="text-sm text-cyan-200 leading-relaxed">
+              "과거에는 성문 하나만 지키면 되었지만, 오늘날 스마트 시티는 수만 개의 IoT 센서가 모두 성문 역할을 합니다. 그래서 모든 접근을 끊임없이 검증하는 제로 트러스트가 필수적입니다."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Academic Log -->
+  <section id="projects" class="py-24 bg-slate-950/60 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <h2 class="text-xs font-mono tracking-widest text-indigo-400 uppercase mb-2">Archive &amp; Activities</h2>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white">고등학생 탐구 및 개발 아카이브</h3>
+        </div>
+        <span class="text-xs font-mono text-slate-400">Updated: 2026</span>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass-panel rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-700 transition">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-indigo-500/15 text-indigo-300">SECURITY</span>
+              <span class="text-xs font-mono text-slate-400">2026 Academic Festival</span>
+            </div>
+            <h4 class="text-lg font-bold text-white">변종 악성코드에 맞서는 제로 트러스트 &amp; 보안 캠페인</h4>
+            <p class="text-sm text-slate-400 mt-1">AI 기반 사이버 위협 사례를 분석하고 학생 눈높이의 보안 수칙과 시각 자료를 제작한 학술제 탐구 프로젝트</p>
+          </div>
+          <span class="text-xs font-mono text-cyan-400 shrink-0">Case Study →</span>
+        </div>
+
+        <div class="glass-panel rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-700 transition">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cyan-500/15 text-cyan-300">AI WORKFLOW</span>
+              <span class="text-xs font-mono text-slate-400">Research &amp; Docs</span>
+            </div>
+            <h4 class="text-lg font-bold text-white">멀티 AI 에이전트 기반 연구·시각화 파이프라인 실험</h4>
+            <p class="text-sm text-slate-400 mt-1">다양한 AI 모델을 협업 도구로 활용하여 자료 조사, 구조화, 웹 기반 다이어그램 및 보고서 작성을 자동화하는 연구</p>
+          </div>
+          <span class="text-xs font-mono text-cyan-400 shrink-0">Workflow →</span>
+        </div>
+
+        <div class="glass-panel rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-700 transition">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-amber-500/15 text-amber-300">HUMANITIES × TECH</span>
+              <span class="text-xs font-mono text-slate-400">Essay &amp; Note</span>
+            </div>
+            <h4 class="text-lg font-bold text-white">인류 문명사 속 기술 혁명과 스마트 시티의 미래</h4>
+            <p class="text-sm text-slate-400 mt-1">한국사와 세계사의 주요 전환점을 비교하며, 기술 발전이 공동체의 신뢰와 안전에 미친 영향을 정리한 탐구 노트</p>
+          </div>
+          <span class="text-xs font-mono text-cyan-400 shrink-0">Archive →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-slate-800/80 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="font-mono text-sm font-bold text-white">ONICWON</div>
+        <p class="text-xs text-slate-400 mt-1">Exploring Smart Cities, Smart Security, Human History &amp; AI.</p>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-mono text-slate-400">
+        <a href="https://github.com/onicwon" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">GitHub</a>
+        <span>© 2026 ONICWON. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Era Tab Switcher
+    const eras = [
+      {
+        badge: "ERA 01 // ANCIENT CIVILIZATION",
+        title: "성벽과 봉수대에서 배우는 현대 스마트 보안의 원리",
+        desc: "인류가 최초의 도시를 건설했을 때 가장 먼저 세운 것은 성벽과 감시 망루였습니다. 오늘날 스마트 시티에서는 물리적 성벽 대신 네트워크 경계 방어와 실시간 이상 징후 탐지(IDS)가 도시의 안전을 지탱합니다.",
+        note: "\"과거에는 성문 하나만 지키면 되었지만, 오늘날 스마트 시티는 수만 개의 IoT 센서가 모두 성문 역할을 합니다. 그래서 모든 접근을 끊임없이 검증하는 제로 트러스트가 필수적입니다.\""
+      },
+      {
+        badge: "ERA 02 // INFORMATION REVOLUTION",
+        title: "인쇄술의 혁명에서 생성형 AI의 지식 확장까지",
+        desc: "구텐베르크의 금속활자와 직지심체요절이 지식의 독점을 깨뜨렸듯, 현대의 AI는 방대한 인류의 기록을 연결해 새로운 통찰을 이끌어냅니다. 동시에 정보의 진위 검증과 보안 윤리가 더욱 중요해졌습니다.",
+        note: "\"도구가 강해질수록 그것을 다루는 사람의 판단력이 중요해집니다. 역사를 배우는 이유는 새로운 기술 앞에서 균형 잡힌 기준을 세우기 위함입니다.\""
+      },
+      {
+        badge: "ERA 03 // FUTURE SMART CITY",
+        title: "AI 에이전트와 시민이 함께 만드는 회복탄력적 도시",
+        desc: "미래의 스마트 시티는 단순히 자동화된 도시가 아니라, 위기 상황에서도 스스로 복구하고 시민을 보호하는 '회복탄력성(Resilience)'을 갖춘 공간이어야 합니다. AI 보안 기술은 그 핵심 기반입니다.",
+        note: "\"고등학생의 작은 아이디어와 코드가 모여 더 안전하고 따뜻한 미래 도시의 설계도가 될 수 있다고 믿습니다.\""
+      }
+    ];
+
+    function selectEra(index) {
+      const data = eras[index];
+      document.getElementById('era-badge').textContent = data.badge;
+      document.getElementById('era-title').textContent = data.title;
+      document.getElementById('era-desc').textContent = data.desc;
+      document.getElementById('era-note').textContent = data.note;
+
+      document.querySelectorAll('.era-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = "era-tab px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 transition";
+        } else {
+          btn.className = "era-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white transition";
+        }
+      });
+    }
+
+    // 2. Smart City & AI Node Network Background
+    const canvas = document.getElementById('networkCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      const count = Math.min(Math.floor(width / 22), 65);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 1
+      }));
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.22 * (1 - dist / 135)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNetwork);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    drawNetwork();
+  </script>
 </body>
 </html>
